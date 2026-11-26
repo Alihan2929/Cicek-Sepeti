@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Çiçek Sepeti | Admin Paneli</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+    <style>
+        /* Admin Paneli Modern CSS */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+        }
+
+        /* Navbar Güzelleştirme */
+        .navbar-inverse {
+            background-color: #2c3e50; /* Koyu Lacivert/Gri Admin Rengi */
+            border: none;
+            border-radius: 0;
+            padding: 5px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar-inverse .navbar-brand {
+            color: #ecf0f1 !important;
+            font-weight: bold;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .navbar-inverse .navbar-nav > li > a {
+            color: #bdc3c7 !important;
+            transition: 0.3s;
+        }
+
+        .navbar-inverse .navbar-nav > li > a:hover {
+            color: #ffffff !important;
+            background-color: #34495e !important;
+        }
+
+        .navbar-inverse .navbar-nav > .active > a {
+            background-color: #1abc9c !important; /* Aktif link rengi (Turkuaz) */
+            color: white !important;
+        }
+
+        /* Dropdown Menü */
+        .dropdown-menu {
+            background-color: #ffffff;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            padding: 10px 0;
+        }
+
+        .dropdown-menu > li > a {
+            padding: 10px 20px;
+            color: #333;
+            transition: 0.2s;
+        }
+
+        .dropdown-menu > li > a:hover {
+            background-color: #f8f9fa;
+            color: #1abc9c;
+            padding-left: 25px;
+        }
+
+        /* Ana İçerik Alanı */
+        .admin-content-box {
+            background: #ffffff;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+
+        /* Çıkış Yap Butonu Özel */
+        .logout-link {
+            color: #e74c3c !important; /* Kırmızı çıkış rengi */
+            font-weight: bold;
+        }
+
+        .logout-link:hover {
+            background-color: #c0392b !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-inverse">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="AdminSayfa.aspx">
+                    <span class="glyphicon glyphicon-dashboard"></span> ADMIN PANELİ
+                </a>
+            </div>
+            
+            <ul class="nav navbar-nav">
+                <li class="active"><a href="Kullanicilar.aspx">Müşteriler</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">İşlemler <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                       <li><a href="EnCokSatanlar.aspx"><span class="glyphicon glyphicon-stats"></span> En Çok Satanlar</a></li>
+<li><a href="EngelliKullanicilar.aspx"><span class="glyphicon glyphicon-ban-circle"></span> Engellenmiş Kullanıcılar</a></li>
+<li><a href="SatisOnay.aspx"><span class="glyphicon glyphicon-check"></span> Satış Onayları</a></li>
+<li><a href="AdminCicek.aspx"><span class="glyphicon glyphicon-list-alt"></span> Tüm Çiçekler</a></li>
+                        <li class="divider"></li>
+                        <li><a href="İndirimUygula.aspx"><span class="glyphicon glyphicon-tags"></span> İndirim Yap</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    <a href="AnaSayfa.aspx" class="logout-link">
+                        <span class="glyphicon glyphicon-log-out"></span> Çıkış Yap
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container admin-content-box">
+        <asp:ContentPlaceHolder ID="MainConcent" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+
+</body>
+</html>
